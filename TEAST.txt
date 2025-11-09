@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苗栗火車同園區 - 鐵道記憶，時光穿梭</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 設置基本字體為 Inter (Tailwind 預設字體) 和中文字體 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* 自訂顏色配置 */
+        .color-primary { background-color: #3f3f46; /* Zinc 700 - 深灰藍 */ }
+        .color-accent { background-color: #dc2626; /* Red 600 - 鐵鏽紅/警示紅 */ }
+        .text-accent { color: #dc2626; }
+        .border-accent { border-color: #dc2626; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rail-dark': '#1f2937', // Dark Grey
+                        'rail-red': '#dc2626', // Red Accent
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 頂部導航欄 (已移除 sticky top-0) -->
+    <header class="bg-rail-dark text-white shadow-lg z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider">
+                <a href="#hero" class="hover:text-rail-red transition duration-300">苗栗火車同園區</a>
+            </h1>
+            <!-- 桌面導航 -->
+            <div class="hidden md:flex space-x-6 lg:space-x-10 text-lg font-medium">
+                <a href="#about" class="hover:text-rail-red transition duration-300">園區簡介</a>
+                <a href="#exhibits" class="hover:text-rail-red transition duration-300">特色展品</a>
+                <a href="#info" class="hover:text-rail-red transition duration-300">參觀資訊</a>
+                <a href="#contact" class="hover:text-rail-red transition duration-300">聯絡我們</a>
+            </div>
+            <!-- 行動裝置菜單按鈕 (隱藏) -->
+            <button id="menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 行動裝置菜單 (JS控制顯示/隱藏, 已移除 fixed) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-rail-dark text-white shadow-xl z-40 w-full">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+            <a href="#about" class="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-700">園區簡介</a>
+            <a href="#exhibits" class="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-700">特色展品</a>
+            <a href="#info" class="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-700">參觀資訊</a>
+            <a href="#contact" class="block rounded-md px-3 py-2 text-base font-medium hover:bg-gray-700">聯絡我們</a>
+        </div>
+    </div>
+
+
+    <main>
+        <!-- 英雄區 (Hero Section) - 調整為較小的 min-h 避免在 iFrame 中過高 -->
+        <section id="hero" class="relative min-h-[400px] h-[50vh] flex items-center justify-center text-center overflow-hidden">
+            <!-- 背景圖 (已移除 transform scale-105) -->
+            <img src="https://placehold.co/1920x1080/4f46e5/ffffff?text=Miaoli+Train+Park"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/4f46e5/ffffff?text=苗栗火車同園區主視覺'"
+                 alt="苗栗火車同園區主視覺" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+            
+            <!-- 遮罩層 -->
+            <div class="absolute inset-0 bg-rail-dark bg-opacity-70"></div>
+
+            <!-- 標語內容 -->
+            <div class="relative z-10 p-6 rounded-xl">
+                <p class="text-xl md:text-3xl font-semibold text-gray-200 mb-2 animate-pulse">苗栗火車頭園區</p>
+                <h2 class="text-4xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    <span class="block">台灣鐵道的</span>
+                    <span class="block text-rail-red drop-shadow-lg">記憶與動力</span>
+                </h2>
+                <a href="#about" class="inline-block color-accent text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-red-700 transition duration-300 transform hover:scale-105">
+                    探索時光軌跡
+                </a>
+            </div>
+        </section>
+
+        <!-- 園區簡介 (About Section) -->
+        <section id="about" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-sm font-semibold uppercase text-rail-red mb-2 tracking-widest">我們的故事</h3>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">苗栗火車同園區簡介</h2>
+                    <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">
+                        見證台灣縱貫線百年歷史，這裡是火車頭的故鄉，也是鐵道文化的活教材。
+                    </p>
+                </div>
+
+                <div class="lg:flex lg:space-x-12 items-center">
+                    <div class="lg:w-1/2 mb-8 lg:mb-0">
+                        <img src="https://placehold.co/800x500/fca5a5/ffffff?text=Park+History"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/fca5a5/ffffff?text=園區歷史展示圖'"
+                            alt="園區歷史展示" class="rounded-2xl shadow-2xl w-full h-auto object-cover transform hover:shadow-3xl transition duration-500">
+                    </div>
+                    <div class="lg:w-1/2 space-y-6">
+                        <p class="text-lg leading-relaxed">
+                            苗栗火車同園區前身為台鐵西部幹線的機務段，曾是台灣鐵道車輛維修與動力調度的重要樞紐。園區匯集了不同時期、不同類型的經典火車頭，是全台最豐富的機車展示場域之一。
+                        </p>
+                        <p class="text-lg leading-relaxed border-l-4 pl-4 border-rail-red italic text-gray-700">
+                            「每一台火車頭都承載著一段時光記憶，從蒸汽時代的轟鳴到電氣化的靜謐，它們訴說著台灣現代化的軌跡。」
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-2 text-rail-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                **豐富館藏：** 收藏多達十數種珍貴的蒸汽、柴油與電力機車。
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-2 text-rail-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                **歷史建築：** 保留了舊機務段的扇形車庫、轉車台等珍貴設施。
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 mr-2 text-rail-red flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                **寓教於樂：** 適合全家大小一同來認識鐵道科學與歷史。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特色展品 (Exhibits Section) -->
+        <section id="exhibits" class="py-16 md:py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-sm font-semibold uppercase text-rail-red mb-2 tracking-widest">必看亮點</h3>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">園區經典火車頭巡禮</h2>
+                </div>
+
+                <!-- 展品卡片網格 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- 展品 1: 蒸汽火車 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                        <img src="https://placehold.co/600x400/10b981/ffffff?text=DT650"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/10b981/ffffff?text=DT650+蒸汽火車'"
+                            alt="DT650 蒸汽火車" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold mb-2 text-gray-900">DT650 蒸汽火車</h4>
+                            <p class="text-rail-red font-semibold mb-3">動力之王 (Steam Locomotive)</p>
+                            <p class="text-gray-600 text-sm">
+                                台灣日治時期引進的強大貨運機車，以其碩大的體型和強勁的牽引力聞名，是台灣工業與貨運史上的重要象徵。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 展品 2: 柴油機車 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                        <img src="https://placehold.co/600x400/ef4444/ffffff?text=R20"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/ef4444/ffffff?text=R20+柴電機車'"
+                            alt="R20 柴油機車" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold mb-2 text-gray-900">R20型 柴電機車</h4>
+                            <p class="text-rail-red font-semibold mb-3">客貨兩用 (Diesel-Electric)</p>
+                            <p class="text-gray-600 text-sm">
+                                台灣鐵路柴油動力化的先驅，曾是縱貫線上最常見的客貨運主力，標誌著鐵路進入內燃機時代。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 展品 3: 轉車台與扇形車庫 -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                        <img src="https://placehold.co/600x400/4f46e5/ffffff?text=Turntable"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/4f46e5/ffffff?text=扇形車庫與轉車台'"
+                            alt="轉車台與扇形車庫" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-2xl font-bold mb-2 text-gray-900">歷史設施</h4>
+                            <p class="text-rail-red font-semibold mb-3">調度核心 (Roundhouse & Turntable)</p>
+                            <p class="text-gray-600 text-sm">
+                                園區保留了珍貴的扇形車庫遺址與轉車台，是調度火車頭方向的關鍵設施，具有高度的歷史與建築價值。
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 參觀資訊 (Visitor Info Section) -->
+        <section id="info" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-sm font-semibold uppercase text-rail-red mb-2 tracking-widest">規劃您的行程</h3>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">重要參觀資訊</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    
+                    <!-- 區塊 1: 開放時間 -->
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-lg border-t-4 border-rail-red">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-rail-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h4 class="text-xl font-bold mb-2">開放時間</h4>
+                        <p class="text-gray-700">週三至週日：上午 9:00 - 下午 5:00</p>
+                        <p class="text-sm text-red-500 font-semibold mt-1">週一、週二休園</p>
+                    </div>
+
+                    <!-- 區塊 2: 地址 -->
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-lg border-t-4 border-rail-red">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-rail-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <h4 class="text-xl font-bold mb-2">園區地址</h4>
+                        <p class="text-gray-700">360 苗栗縣苗栗市校外街1號 (苗栗火車站後站)</p>
+                        <p class="text-sm text-gray-500 mt-1">建議搭乘火車至苗栗站，步行前往最便利。</p>
+                    </div>
+
+                    <!-- 區塊 3: 門票 -->
+                    <div class="p-6 bg-gray-100 rounded-xl shadow-lg border-t-4 border-rail-red">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-rail-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                        <h4 class="text-xl font-bold mb-2">門票資訊</h4>
+                        <p class="text-gray-700">目前為 **免費** 參觀</p>
+                        <p class="text-sm text-gray-500 mt-1">未來若有調整，請以現場公告為準。</p>
+                    </div>
+                </div>
+
+                <!-- 地圖 Placeholder (可以替換為 Google Map 嵌入) -->
+                <div class="mt-12 w-full">
+                    <div class="bg-gray-300 h-64 rounded-xl flex items-center justify-center text-gray-600 text-xl font-semibold shadow-inner">
+                        <p>[地圖嵌入區 - 請自行替換為 Google Maps 嵌入碼]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 聯絡我們 (Contact Section) -->
+        <section id="contact" class="py-16 bg-rail-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4">有任何疑問嗎？</h2>
+                <p class="text-xl text-gray-300 mb-8">請透過以下方式與我們聯繫，我們樂意為您服務。</p>
+                
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="flex items-center justify-center">
+                        <svg class="w-8 h-8 mr-3 text-rail-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <span class="text-lg">電話：(037) XXXX-XXXX</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <svg class="w-8 h-8 mr-3 text-rail-red" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span class="text-lg">電子郵件：service@miaolitrainpark.org.tw</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁腳 (Footer) -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm md:flex md:justify-between md:items-center">
+            <p>&copy; 2025 苗栗火車同園區。保留所有權利。</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-rail-red transition duration-300">隱私權政策</a>
+                <a href="#" class="hover:text-rail-red transition duration-300">服務條款</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        // 菜單開關
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 點擊連結後關閉菜單
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 處理滾動平滑度 (如果瀏覽器不支援 CSS scroll-behavior)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
